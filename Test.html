@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Film Filter</title>
+<style>
+h1 {text-align: center;}
+    body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background-color: #FFC5D3;
+    }
+ a:link {
+  color: pink;
+  background-color: transparent;
+  text-decoration: none;
+    }
+ 
+    h1 {
+        margin-bottom: 10px;
+    }
+ 
+    .filters {
+        margin-bottom: 20px;
+        padding: 15px;
+        background: beige;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+ 
+    select {
+        padding: 8px;
+        margin-right: 10px;
+    }
+ 
+    .film {
+        background: beige;
+        padding: 15px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+ 
+    .hidden {
+        display: none;
+    }
+</style>
+</head>
+<body style="margin:0; padding:0;">
+
+    <style>
+        img {
+            width: 6cm;
+            height: 9cm;
+            object-fit: cover;
+            display: block;
+            margin-bottom: 1cm;
+        }
+    </style>
+ 
+<h1>Je volgende film...</h1>
+ 
+<div class="filters">
+<label for="genreFilter">Genre:</label>
+<select id="genreFilter">
+<option value="all">Alle</option>
+<option value="comedy">Comedy</option>
+<option value="action">Action</option>
+<option value="drama">Drama</option>
+<option value="horror">Horror</option>
+</select>
+ 
+    <label for="lengthFilter">Lengte:</label>
+<select id="lengthFilter">
+<option value="all">Alle</option>
+<option value="140">140-160 minuten</option>
+<option value="120">120-140 minuten</option>
+<option value="60">60-120 minuten</option>
+</select>
+</div>
+ 
+<div id="filmList">
+<div class="film" data-genre="comedy" data-length="60">
+<h3>Happy Gilmore</h3> <img src="Happygilmore.jpg">
+<p>Genre: Comedy</p>
+<p>Lengte: 79 minuten</p>
+<p>1996</p>
+</div>
+ 
+    <div class="film" data-genre="action" data-length="120">
+<h3>Superman</h3> <img src="Superman.jpg">
+<p>Genre: Action</p>
+<p>Lengte: 125 minuten</p>
+<p>2025</p>
+</div>
+ 
+    <div class="film" data-genre="comedy" data-length="60">
+<h3>White Chicks</h3> <img src="Whitechicks.jpg">
+<p>Genre: Comedy</p>
+<p>Lengte: 89 minuten</p>
+<p>2004</p>
+</div>
+ 
+    <div class="film" data-genre="drama" data-length="120">
+<h3>The Shawshank Redemption</h3> <img src="Theshawshankredemption.jpg">
+<p>Genre: Drama</p>
+<p>Lengte: 133 minuten</p>
+<p>1994</p>
+</div>
+
+<div class="film" data-genre="horror" data-length="120">
+<h3>The Shining</h3> <img src="Theshining.jpg">
+<p>Genre: Horror</p>
+<p>Lengte: 135 minuten</p>
+<p>1980</p>
+</div>
+
+<div class="film" data-genre="action" data-length="120">
+<h3>The Dark Knight</h3> <img src="Thedarkknight.jpg">
+<p>Genre: Action</p>
+<p>Lengte: 139 minuten</p>
+<p>2008</p>
+</div>
+
+<div class="film" data-genre="comedy" data-length="140">
+<h3>Pulp Fiction</h3> <img src="Pulpfiction.jpg">
+<p>Genre: Comedy</p>
+<p>Lengte: 140 minuten</p>
+<p>1994</p>
+</div>
+
+<div class="film" data-genre="drama" data-length="120">
+<h3>Forrest Gump</h3> <img src="Forrestgump.jpg">
+<p>Genre: Drama</p>
+<p>Lengte: 133 minuten</p>
+<p>1994</p>
+</div>
+
+<div class="film" data-genre="horror" data-length="120">
+<h3>Sinners</h3> <img src="Sinners.jpg">
+<p>Genre: Horror</p>
+<p>Lengte: 130 minuten</p>
+<p>2025</p>
+</div>
+
+<div class="film" data-genre="action" data-length="120">
+<h3>The Matrix</h3> <img src="Thematrix.jpg">
+<p>Genre: Action</p>
+<p>Lengte: 129 minuten</p>
+<p>1999</p>
+</div>
+ 
+<div class="film" data-genre="comedy" data-length="60">
+<h3>Toy Story</h3> <img src="Toystory.jpg">
+<p>Genre: Comedy</p>
+<p>Lengte: 72 minuten</p>
+<p>1995</p>
+</div>
+
+<div class="film" data-genre="drama" data-length="120">
+<h3>Fight Club</h3> <img src="Fightclub.jpg">
+<p>Genre: Drama</p>
+<p>Lengte: 131 minuten</p>
+<p>1999</p>
+</div>
+
+<div class="film" data-genre="horror" data-length="60">
+<h3>The Silence of the Lambs</h3> <img src="Thesilenceofthelambs.jpg">
+<p>Genre: Horror</p>
+<p>Lengte: 95 minuten</p>
+<p>1991</p>
+</div>
+
+<div class="film" data-genre="horror" data-length="60">
+<h3>Alien</h3> <img src="Alien.jpg">
+<p>Genre: Horror</p>
+<p>Lengte: 94 minuten</p>
+<p>1979</p>
+</div>
+
+<div class="film" data-genre="horror" data-length="120">
+<h3>Jaws</h3> <img src="Jaws.jpg">
+<p>Genre: Horror</p>
+<p>Lengte: 122 minuten</p>
+<p>1975</p>
+</div>
+
+<div class="film" data-genre="drama" data-length="120">
+<h3>Goodfellas</h3> <img src="Godfellas.jpg">
+<p>Genre: Drama</p>
+<p>Lengte: 135 minuten</p>
+<p>1990</p>
+</div>
+
+<div class="film" data-genre="drama" data-length="60">
+<h3>The Perks of Being a Wallflower</h3> <img src="Theperksofbeingawallflower.jpg">
+<p>Genre: Drama</p>
+<p>Lengte: 85 minuten</p>
+<p>2012</p>
+</div>
+
+<div class="film" data-genre="action" data-length="120">
+<h3>Spider-Man: Across the Spider-Verse</h3> <img src="Spidermanacrossthespiderverse.jpg">
+<p>Genre: Action</p>
+<p>Lengte: 132 minuten</p>
+<p>2023</p>
+</div>
+
+<div class="film" data-genre="drama" data-length="140">
+<h3>The Godfather</h3> <img src="Thegodfather.jpg">
+<p>Genre: Drama</p>
+<p>Lengte: 153 minuten</p>
+<p>1972</p>
+</div>
+<script>
+    const genreFilter = document.getElementById('genreFilter');
+    const lengthFilter = document.getElementById('lengthFilter');
+    const films = document.querySelectorAll('.film');
+ 
+    function filterFilms() {
+        const selectedGenre = genreFilter.value;
+        const selectedLength = lengthFilter.value;
+ 
+        films.forEach(film => {
+            const filmGenre = film.getAttribute('data-genre');
+            const filmLength = film.getAttribute('data-length');
+ 
+            const genreMatch = selectedGenre === "all" || filmGenre === selectedGenre;
+            const lengthMatch = selectedLength === "all" || filmLength === selectedLength;
+ 
+            if (genreMatch && lengthMatch) {
+                film.classList.remove('hidden');
+            } else {
+                film.classList.add('hidden');
+            }
+        });
+    }
+ 
+    genreFilter.addEventListener('change', filterFilms);
+    lengthFilter.addEventListener('change', filterFilms);
+</script>
+ 
+</body>
+</html>

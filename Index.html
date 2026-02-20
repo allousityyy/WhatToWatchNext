@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<head>
+<title>WhatToWatchNext</title> 
+<style>
+h1 {text-align: center;}
+h2 {text-align: center;}
+div {
+  width:32%;  
+  display:inline-block;
+}
+body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background-color: #FFC5D3;
+    }
+ a:link {
+  color: black;
+  background-color: transparent;
+  text-decoration: none;
+}
+a:visited {
+  color: black;
+  background-color: transparent;
+  text-decoration: none;
+}
+a:hover {
+  color: white;
+  background-color: transparent;
+  text-decoration: none;
+}
+a:active {
+  color: white;
+  background-color: transparent;
+  text-decoration: none;
+}
+.slideshow-container {
+    display: flex;
+    justify-content: center; 
+    align-items: center;     
+    height: 100vh; 
+    width: 100vh;	
+}
+.slideshow {
+    position: relative;
+    width: 400px;
+    height: 600px;
+    overflow: hidden;
+	border: 2px solid #ccc; 
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);	
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+</style>
+</head>
+<body>
+<div style="background-color:#E44B8D;">
+ <a href="file:///C:/Users/Gebruiker/OneDrive%20-%20Stichting%20OVO%20Zaanstad/Documents/Informatica/WhatToWatchNext/Overons.html" target="_self">Over ons</a>
+</div>
+
+<div style="background-color:#E44B8D;">
+ <a href="file:///C:/Users/Gebruiker/OneDrive%20-%20Stichting%20OVO%20Zaanstad/Documents/Informatica/WhatToWatchNext/login.html" target="_self">Log in / sign up</a>
+</div>
+
+<div style="background-color:#E44B8D;">
+  <a href="file:///C:/Users/Gebruiker/OneDrive%20-%20Stichting%20OVO%20Zaanstad/Documents/Informatica/WhatToWatchNext/Test.html" target="_self">Gebruik de Finder</a>
+</div>
+<form>
+<h1>Welkom!</h1>
+<h2>Weet je niet wat je wil kijken? Gebruik de Finder en vind je volgende film!</h2>
+<div class="slideshow-container">
+<div class="slideshow">
+    <img class="slide" src="Superman.jpg">
+    <img class="slide" src="Pulpfiction.jpg">
+    <img class="slide" src="Thegodfather.jpg">
+	<img class="slide" src="Spidermanacrossthespiderverse.jpg">
+	<img class="slide" src="Theperksofbeingawallflower.jpg">
+	<img class="slide" src="Thesilenceofthelambs.jpg">
+	<img class="slide" src="Thematrix.jpg">
+	</div>
+</div>
+</form>
+<script>
+let slides = document.querySelectorAll(".slide");
+let currentSlide = 0;
+
+function showSlide(index) {
+    slides.forEach(slide => slide.style.opacity = 0);
+    slides[index].style.opacity = 1;
+}
+
+function nextSlide() {
+    currentSlide++;
+    if (currentSlide >= slides.length) {
+        currentSlide = 0;
+    }
+    showSlide(currentSlide);
+}
+
+// Start slideshow
+showSlide(currentSlide);
+setInterval(nextSlide, 4000); // Change every 4 seconds
+</script>
+</body>
+</html>

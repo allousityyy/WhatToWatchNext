@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<head>
+<head>
+    <title>Login & Sign Up</title>
+    <style>
+        body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background-color: #FFC5D3;
+        }
+
+        .box {
+            width: 300px;
+            margin: auto;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+		.password-container {
+    position: relative;
+    width: 100%;
+    margin: 5px 0;
+}
+
+.password-container input {
+    width: 100%;
+    padding: 8px;
+    padding-right: 35px;
+}
+
+.toggle {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    user-select: none;
+}
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>Sign Up</h2>
+        <input type="text" id="signupUsername" placeholder="Username">
+        <div class="password-container">
+    <input type="password" id="signupPassword" placeholder="Password">
+    <span class="toggle" onclick="togglePassword('signupPassword', this)">👁</span>
+</div>
+        <button onclick="signUp()">Sign Up</button>
+
+        <h2>Login</h2>
+        <input type="text" id="loginUsername" placeholder="Username">
+       <div class="password-container">
+    <input type="password" id="loginPassword" placeholder="Password">
+    <span class="toggle" onclick="togglePassword('loginPassword', this)">👁</span>
+</div>
+        <button onclick="login()">Login</button>
+
+        <p id="message"></p>
+    </div>
+
+    <script>
+        function signUp() {
+            let username = document.getElementById("signupUsername").value;
+            let password = document.getElementById("signupPassword").value;
+
+            if (username === "" || password === "") {
+                document.getElementById("message").innerText = "Vul alle velden in.";
+                return;
+            }
+
+            // Save user to localStorage
+            localStorage.setItem(username, password);
+			 // Redirect after 1 second
+        setTimeout(function() {
+            window.location.href = "index.html";
+        }, 1000);
+
+            document.getElementById("message").innerText = "Account succesvol aangemaakt!";
+        }
+
+        function login() {
+    let username = document.getElementById("loginUsername").value;
+    let password = document.getElementById("loginPassword").value;
+
+    let storedPassword = localStorage.getItem(username);
+
+    if (storedPassword === null) {
+        document.getElementById("message").innerText = "Gebruiker bestaat niet.";
+    } else if (storedPassword === password) {
+        document.getElementById("message").innerText = "Login successvol!";
+        
+        // Redirect after 1 second
+        setTimeout(function() {
+            window.location.href = "index.html";
+        }, 1000);
+
+    } else {
+        document.getElementById("message").innerText = "Onjuiste wacthwoord.";
+    }
+}
+function togglePassword(fieldId, icon) {
+    let passwordField = document.getElementById(fieldId);
+
+    if (passwordField.type === "password") {
+        passwordField.type = "text";
+        icon.textContent = "🙈";
+    } else {
+        passwordField.type = "password";
+        icon.textContent = "👁";
+    }
+}
+    </script>
+
+</body>
+</html>
